@@ -1,9 +1,45 @@
 # Version
-version: 1.0.16
+version: 1.1.0
 
 # Update date
-date: 27/05/2026
+date: 15/08/2026
 
 # Update notes
 update-notes:
-- Fixed /xbans reload command
+- "Added Velocity and BungeeCord support, the same jar bans at the proxy (proxy-config.yml)"
+- "Added /appeal, a banned player can contest a sanction"
+- "Staff get an appeal queue, in game and on the dashboard"
+- "Added /alts, the accounts linked to a player, with a ban all button"
+- "Added rank immunity through xbans.immunity.<level>"
+- "Alt detection now compares client settings (skin layers, main hand, chat mode, resource pack)"
+- "Only unusual client values score, the defaults describe half the server"
+- "The chat AI now reads obfuscated text (f.u.c.k, n1gg3r, held down letters)"
+- "The chat AI learns from word pairs, kill you no longer reads like kill the zombie"
+- "The model is rebuilt from the stored samples when the tokenizer changes"
+- "Check ai-classifier.min-confidence and chat-ai.min-confidence after updating, scores have shifted"
+- "Added geoip.provider: ip-api, ip-api-pro, proxycheck or ipinfo"
+- "Added geoip.api-key, the paid providers answer over HTTPS"
+- "GeoIP is only called when a feature reads it, and results are cached"
+- "Outbound GeoIP lookups are rate limited to stay under the free tier quota"
+- "Fixed a freeze on join caused by GeoIP lookups on the main thread"
+- "Moved the address history to its own table xbans_player_ips, with a CSV backup"
+- "Looking a player up by address is an exact match on an index now"
+- "Warns and reports are counted at startup instead of being read whole"
+- "Expired warns and reports are closed by one pass a minute"
+- "The jail listener no longer reads config.yml on every player move"
+- "Mute and ban lookups are indexed"
+- "GUI buttons are built once instead of twice a second"
+- "Fixed the IP ban, unban, mute and unmute buttons, they called routes that did not exist"
+- "Fixed the report Resolve and Delete actions on the dashboard"
+- "Fixed a report resolved from the dashboard staying in /reports until a restart"
+- "Fixed the Jails page listing jail locations instead of jailed players"
+- "Fixed the Overview page showing dashes, it read its statistics under the wrong names"
+- "Fixed the alt count on the dashboard counting a player once per shared address"
+- "Fixed the page count in the /warns and /reports titles counting players"
+- "Dashboard failures are logged with their cause instead of a bare Database error"
+- "Renamed the audit_log table to xbans_audit_log, indexed on created_at and action"
+- "Export the old audit_log table first if you need its history"
+- "The watchlist and notes tables are created with all the others"
+- "/xbans reload rebuilds the listeners, config toggles no longer need a restart"
+- "config.yml is in English throughout and grouped by subject"
+- "Language files follow the single language setting of XCore, French included"
