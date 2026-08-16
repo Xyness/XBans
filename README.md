@@ -1,131 +1,115 @@
 # XBans
 
-Advanced sanctions, security, and AI-powered moderation addon for XCore.
+Sanctions, security and AI-assisted moderation for XCore.
 
 ## Features
 
 ### Sanctions
-- **Ban** / **IP Ban** / **IP Range Ban** -- with optional duration, silent flag, server targeting, templates
-- **Offline ban** -- ban / mute / warn players who have **never connected**; XBans resolves the UUID they will have on join, so the sanction applies the moment they log in (no Essentials workaround needed)
-- **Mute** / **IP Mute** -- blocks chat and configurable commands (`/msg`, `/r`, `/tell`, `/w`, `/me`)
-- **Warn** -- with configurable expiration and auto-escalation at thresholds (mute / ban / jail)
-- **Kick** -- immediate expulsion with reason display
-- **Jail** -- teleport to a predefined jail location with configurable restrictions (movement radius, chat, commands, interact, PvP), supports `-server` for server-specific jails
-- **Report** -- with AI classification, chat evidence extraction, and GUI resolution workflow
-- **Punish menu** -- `/punish <player>` opens a one-click sanction GUI, fully configurable in `guis/punish.yml`
-- **Report reason picker** -- `/report <player>` (no reason) opens a configurable reason GUI (`guis/report.yml`)
-- **Templates** -- shortcuts for common sanctions (e.g. `/ban player @cheat`)
-- **Shadow ban** -- banned player can join but only sees their own messages
 
-### Jail System
-- **Multi-jail** -- create named jail locations at any position (`/jail-create <name>`)
-- **Configurable restrictions** -- movement radius, chat, commands (with whitelist), interaction, item drop, PvP
-- **Auto-expiration** -- configurable default duration, auto-release when time is up
-- **Previous location restore** -- player teleported back to their original position on unjail
-- **Join enforcement** -- jailed players are teleported to jail on login
-- **Server targeting** -- `-server <name>` flag to limit jail to a specific server (same as ban/mute)
-- **Cross-server sync** -- jail status propagates across all servers
-- **GUI** -- `/jaillist` shows all jailed players with unjail/profile buttons
+Bans, IP bans and IP range bans, with an optional duration, a silent flag, a target server and
+templates. Mutes and IP mutes block chat and the listed commands (`/msg`, `/r`, `/tell`, `/w`,
+`/me`). Warns expire and escalate at configurable thresholds into a mute, a ban or a jail. Jails
+teleport to a named location with the restrictions you set. All of them accept `-server`.
 
-### AI Moderation (Bayesian Classifier)
-- **Pre-trained out of the box** -- works immediately in EN, FR, ES, PT, DE
-- **Self-learning** -- improves from confirmed/dismissed reports and moderator actions
-- **Real-time chat analysis** -- classifies messages (toxicity, spam, scam) with escalating actions
-- **Report classification** -- categorizes reports with confidence percentage
-- **Chat evidence** -- analyzes target's recent messages when a report comes in, shows flagged ones to staff
-- **Cross-server sync** -- training data synchronized via XCore SyncManager
-- **Reads obfuscated chat** -- `f.u.c.k` used to become four one-letter words, all dropped, so the
-  message scored as perfectly clean. Digit substitution (`n1gg3r`, `d1sc0rd`) shared no word with
-  anything the model had been trained on, and a held-down letter made a new word every time
-- **Learns from word pairs** -- what tells "kill you" from "kill the zombie". The bundled training
-  data is written as phrases for exactly that reason; the model was only ever shown single words
-- **Rebuilt, not reset** -- when the tokenizer changes, the counts are recomputed from the stored
-  samples, so nothing your moderation taught it is lost
+A player who has never connected can be banned, muted or warned: XBans resolves the UUID they will
+get on join and the sanction applies at their first login.
 
-### IP Security
-- **VPN/Proxy blocking** -- detects VPNs, proxies, Tor
-- **Datacenter/Hosting blocking** -- blocks non-residential IPs
-- **Mobile network blocking** -- blocks 4G/5G connections
-- **ISP blocking** -- block specific providers by name or AS number
-- **CIDR range blocking** -- supports `/notation` and wildcards (`192.168.1.*`)
-- **GeoIP** -- country whitelist/blacklist (ip-api.com). Lookups happen during the asynchronous
-  pre-login and are cached (6h for hits, 5min for failures) with an outbound rate limit, so they
-  never block the server thread. Set `geoip.api-key` to an ip-api pro key to query over HTTPS;
-  without a key the free tier is plain HTTP, and the answer drives ban decisions.
+`/punish <player>` opens a one-click sanction menu (`guis/punish.yml`). `/report <player>` without a
+reason opens a reason picker (`guis/report.yml`). A shadow-banned player joins but only sees their
+own messages.
 
-### Client Security
-- **Client brand detection** -- identify and log player client types
-- **Brand blocking** -- block specific modded clients (wurst, meteor, etc.)
-- **Whitelist mode** -- only allow specific clients
-- **Protocol version control** -- enforce min/max Minecraft protocol versions
+### Jails
 
-### Alt-Account Detection (11-factor scoring)
-- Shared IP, multiple shared IPs, same client brand, same protocol version
-- Same country/ISP, login time proximity, name similarity (Levenshtein)
-- Fingerprint matching, client settings (see below), sanction history correlation
-- Risk levels: LOW / MEDIUM / HIGH / CRITICAL
-- Configurable auto-action on score threshold (kick or ban)
+`/jail-create <name>` creates one. Each jail restricts movement to a radius, and optionally chat,
+commands (with a whitelist), interaction, item drops and PvP. Jails expire on their own and the
+player is teleported back. A player logging in while jailed is sent to the jail. The status is
+synced across servers. `/jaillist` lists jailed players with unjail and profile buttons.
 
-### Client-settings fingerprinting
-The strongest alt signal, and the one an alt never thinks about. Skin layers, main hand, chat
-preferences and the answer to the resource pack come out of `options.txt` — they belong to the
-**installation**, not the account. A second account is a new name and a new password; it is not a
-new `options.txt`.
+### AI moderation
 
-Only a match on an *unusual* value scores: everybody runs the defaults, so "both use their right
-hand" describes most of the server. Capped so it can never trigger an action on its own, and a
-disagreement is never counted against a player.
+A Bayesian classifier, pre-trained in English, French, Spanish, Portuguese and German, learning from
+confirmed and dismissed reports and from moderator actions. It classifies chat in real time
+(toxicity, spam, scams) with escalating actions, and classifies reports with a confidence
+percentage. On a new report it also scans the target's recent messages and shows the flagged ones.
+Training data is synced through XCore's SyncManager.
+
+It handles obfuscated text (`f.u.c.k`, `n1gg3r`, held-down letters) and learns from consecutive word
+pairs. When the tokenizer changes, the counts are recomputed from the stored samples instead of
+being reset.
+
+### IP security
+
+Blocks VPNs, proxies and Tor, hosting and datacenter addresses, and mobile networks. ISPs are
+blocked by name or AS number, ranges by CIDR or wildcard (`192.168.1.*`).
+
+GeoIP drives a country whitelist or blacklist. Lookups run during the asynchronous pre-login, cached
+six hours for a hit and five minutes for a failure, with an outbound rate limit.
+`geoip.provider` takes `ip-api`, `ip-api-pro`, `proxycheck` or `ipinfo`; the last three answer over
+HTTPS. `geoip.api-key` holds the key for the paid ones.
+
+### Client security
+
+Client brands are detected and logged. Specific clients can be blocked or a whitelist enforced, and
+a minimum and maximum protocol version required.
+
+### Alt detection
+
+Eleven factors: shared address, several shared addresses, same client brand, same protocol version,
+same country or ISP, login time proximity, name similarity (Levenshtein), fingerprint, client
+settings and sanction history. Result: LOW, MEDIUM, HIGH or CRITICAL, with an optional kick or ban
+past a threshold.
+
+Client settings come from `options.txt`: skin layers, main hand, chat preferences and the resource
+pack answer. Only unusual values score, the total is capped so they alone never trigger an action,
+and a disagreement is never counted against a player.
 
 ### Appeals
-- `/appeal <message>` -- a muted or jailed player contests their sanction from in game
-- Banned players appeal from the dashboard, which is the only place they can still reach
-- Staff read the queue with `/appeals` and settle it with `/appeals accept|deny <id> [answer]`
-- Accepting **lifts the sanction**: no ticket to copy back, no unban to forget
-- One open appeal at a time, with a configurable cooldown between two
 
-### Rank Immunity
-- `xbans.immunity.<level>` -- a moderator cannot sanction somebody ranked at or above them
-- Reads permissions, so it works with any permission manager and with none
-- The console always outranks everyone
+`/appeal <message>` for a muted or jailed player; a banned player appeals from the dashboard. Staff
+read the queue with `/appeals` and settle it with `/appeals accept|deny <id> [answer]`. Accepting
+lifts the sanction. One open appeal at a time, with a cooldown.
 
-### Moderation Tools
-- **Freeze** (`/freeze`) -- immobilize a player during investigation, configurable action on disconnect
-- **Watchlist** (`/watchlist`) -- monitor players, Warden notifies on join
-- **Staff Notes** (`/note`) -- private notes on players, visible in profile GUI
-- **Warden** (`/warden`) -- real-time notification system for staff (sanctions, reports, AI alerts, alt detection)
-- **Alt clusters** (`/alts <player>`) -- the accounts the detection engine linked, with confidence
-- **Cluster ban** (`/alts <player> ban <reason>`) -- bans the whole set in one action, because
-  banning them one at a time is how the third account gets missed
+### Rank immunity
 
-### GUIs (16 screens, fully YAML-configurable)
-- **Ban/Mute/Warn/Report/Jail lists** -- paginated with left-click to remove, right-click for profile
-- **Players** -- browse all tracked players with sanction status indicators
-- **Profile** -- player head, all sanctions, alt accounts, notes, watchlist, 5 history sub-GUIs (ban, mute, warn, report, jail)
-- **Punish menu** -- one-click sanctions on a target (`guis/punish.yml`); each button runs a configurable command as the staff member
-- **Report reason picker** -- pick a reason to report a player (`guis/report.yml`); reuses the normal report flow
-- **Report resolution** -- left-click to resolve (trains AI), shift+left to dismiss, right-click for profile
-- **Duplicate accounts** -- players sharing IPs
-- **Notes** -- view and delete staff notes
+`xbans.immunity.<level>` blocks a moderator from sanctioning someone at or above their level. Reads
+permissions, works with any permission manager. The console outranks everyone.
 
-### Proxy mode (Velocity / BungeeCord)
-The same jar is also a proxy plugin. Drop it in the proxy's `plugins/` folder and a banned player is
-turned away there, instead of being handed to a backend that kicks them a moment later -- which also
-covers a backend that does not run XBans at all.
+### Moderation tools
 
-- Reads the same tables your Paper servers write: no second ban list, no synchronisation to set up
-- No cache, so a ban takes effect on the very next connection -- two indexed lookups per login
-- Only network-wide sanctions are enforced; a ban scoped to one server stays that server's business
-- If the database is unreachable, the connection is let through rather than the network being closed:
-  the backend still checks
-- Configured in `plugins/XBans-Proxy/proxy-config.yml`, kick screens in `proxy-lang.yml`
-- MySQL/MariaDB or PostgreSQL. A SQLite network cannot share its file with the proxy; leave the
-  plugin out there, the backends already enforce every sanction
+`/freeze` immobilises a player, with a configurable action on disconnect. `/watchlist` marks players
+the Warden announces on join. `/note` keeps private notes, shown in the profile. `/warden` is the
+live staff feed: sanctions, reports, AI alerts, alt detection.
+
+`/alts <player>` lists linked accounts with their confidence, `/alts <player> ban <reason>` bans the
+whole cluster.
+
+### Menus
+
+Sixteen screens, configurable in YAML. Ban, mute, warn, report and jail lists are paginated, with
+left-click to lift and right-click for the profile. The players screen browses everyone tracked. The
+profile shows the head, every sanction, linked accounts, notes, watchlist entry and five history
+screens.
+
+The punish menu runs a configurable command per button. Report resolution: left-click resolves and
+trains the AI, shift + left-click dismisses, right-click opens the profile. Two more screens list
+duplicate accounts and staff notes.
+
+### Proxy mode
+
+The same jar runs on Velocity and BungeeCord. Drop it in the proxy's `plugins/` folder and banned
+players are turned away there.
+
+- Reads the same tables the Paper servers write. No second ban list.
+- No cache: two indexed lookups per login.
+- Only network-wide sanctions are enforced.
+- If the database is unreachable, connections are let through; the backend still checks.
+- Configuration in `plugins/XBans-Proxy/proxy-config.yml`, kick screens in `proxy-lang.yml`.
+- MySQL, MariaDB or PostgreSQL. SQLite cannot be shared with a proxy.
 
 ### Integrations
-- **Discord** -- webhook notifications for sanctions (configurable per action type)
-- **Web Dashboard** -- REST API with stats, sanctions, audit log (search/filter), unban/unmute endpoints
-- **Cross-server sync** -- sanctions and AI training propagate instantly via XCore
-- **Audit log** -- complete record of all moderation actions with moderator attribution
+
+Discord webhooks per action type. A REST API with stats, sanctions and a searchable audit log.
+Cross-server propagation of sanctions and AI training. An audit log with the author of every action.
 
 ## Commands
 
@@ -147,17 +131,17 @@ covers a backend that does not run XBans at all.
 | `/kick [-s] <player> [reason] [-server <name>]` | `xbans.kick` |
 | `/jail [-s] <player> [jail] [time] [reason] [-server <name>]` | `xbans.jail` |
 | `/unjail [-s] <player>` | `xbans.unjail` |
-| `/report <player> [reason]` -- with no reason, opens the reason GUI | `xbans.report` |
+| `/report <player> [reason]` | `xbans.report` |
 | `/unreport <player> [id]` | `xbans.unreport` |
-| `/punish <player>` -- opens the one-click sanction GUI | `xbans.punish` |
+| `/punish <player>` | `xbans.punish` |
 | `/unban-all <player>` | `xbans.unban-all` |
 | `/unmute-all <player>` | `xbans.unmute-all` |
-| `/alts <player>` -- linked accounts and their confidence | `xbans.command.alts` |
-| `/alts <player> ban <reason>` -- ban the whole cluster | `xbans.command.alts.ban` |
-| `/appeal <message>` -- contest your own sanction | `xbans.command.appeal` |
-| `/appeals` / `/appeals accept\|deny <id> [answer]` | `xbans.command.appeals` |
+| `/alts <player>` | `xbans.command.alts` |
+| `/alts <player> ban <reason>` | `xbans.command.alts.ban` |
+| `/appeal <message>` | `xbans.command.appeal` |
+| `/appeals`, `/appeals accept\|deny <id> [answer]` | `xbans.command.appeals` |
 
-### Jail Management
+### Jails
 
 | Command | Permission |
 |---------|-----------|
@@ -174,7 +158,7 @@ covers a backend that does not run XBans at all.
 | `/note <add\|list\|delete> <player\|id> [note]` | `xbans.note` |
 | `/warden` | `xbans.warden` |
 
-### Information & Lists
+### Information
 
 | Command | Permission |
 |---------|-----------|
@@ -197,74 +181,71 @@ covers a backend that does not run XBans at all.
 
 | Permission | Description |
 |-----------|-------------|
-| `xbans.ban` / `xbans.unban` | Ban/unban players |
-| `xbans.banip` / `xbans.unbanip` | IP ban/unban |
-| `xbans.mute` / `xbans.unmute` | Mute/unmute |
-| `xbans.muteip` / `xbans.unmuteip` | IP mute/unmute |
-| `xbans.warn` / `xbans.unwarn` | Warn/unwarn |
+| `xbans.ban`, `xbans.unban` | Ban and unban |
+| `xbans.banip`, `xbans.unbanip` | IP ban and unban |
+| `xbans.mute`, `xbans.unmute` | Mute and unmute |
+| `xbans.muteip`, `xbans.unmuteip` | IP mute and unmute |
+| `xbans.warn`, `xbans.unwarn` | Warn and unwarn |
 | `xbans.kick` | Kick |
-| `xbans.jail` / `xbans.unjail` | Jail/unjail players |
-| `xbans.jail.manage` | Create/delete jail locations |
-| `xbans.report` / `xbans.unreport` | Report/unreport |
-| `xbans.punish` | Open the punish menu (`/punish`) |
-| `xbans.freeze` | Freeze players |
-| `xbans.watchlist` | Manage watchlist |
+| `xbans.jail`, `xbans.unjail` | Jail and unjail |
+| `xbans.jail.manage` | Create and delete jails |
+| `xbans.report`, `xbans.unreport` | Report and unreport |
+| `xbans.punish` | Open `/punish` |
+| `xbans.freeze` | Freeze |
+| `xbans.watchlist` | Manage the watchlist |
 | `xbans.note` | Manage staff notes |
-| `xbans.warden` | Receive warden notifications |
-| `xbans.sanctions` | Open sanction list GUIs (`/sanctions <subcommand>`) |
-| `xbans.players` | Browse players GUI |
-| `xbans.profil` | View player profile |
-| `xbans.history` | Text-based sanction history |
-| `xbans.whois` | Whois lookup |
-| `xbans.admin` | Admin commands (reload, stats, export, import) |
-| `xbans.unban-all` / `xbans.unmute-all` | Bulk removal |
-| `xbans.exempt.ban` / `.mute` / `.kick` / `.warn` / `.report` / `.jail` | Exempt from sanctions |
-| `xbans.bypass.vpn` / `.hosting` / `.mobile` | Bypass IP security checks |
-| `xbans.bypass.chatai` | Bypass AI chat moderation |
-| `xbans.notify.warn` / `.report` | Receive broadcast notifications |
+| `xbans.warden` | Receive the Warden feed |
+| `xbans.sanctions` | Open the sanction lists |
+| `xbans.players` | Browse the players screen |
+| `xbans.profil` | View a profile |
+| `xbans.history` | Text sanction history |
+| `xbans.whois` | Whois lookups |
+| `xbans.admin` | Reload, stats, export, import |
+| `xbans.unban-all`, `xbans.unmute-all` | Bulk removal |
+| `xbans.exempt.ban`, `.mute`, `.kick`, `.warn`, `.report`, `.jail` | Exempt from a sanction type |
+| `xbans.bypass.vpn`, `.hosting`, `.mobile` | Skip an IP check |
+| `xbans.bypass.chatai` | Skip AI chat moderation |
+| `xbans.notify.warn`, `.report` | Receive the broadcasts |
+| `xbans.immunity.<level>` | Rank immunity |
 
 ## Configuration
-
-Key sections in `config.yml`:
 
 | Section | Description |
 |---------|-------------|
 | `cooldowns` | Chat and command cooldowns |
-| `warn-duration` / `report-duration` | Default sanction durations |
-| `require-reason` | Force moderators to provide reasons |
-| `templates` | Sanction shortcuts (e.g. `@cheat`) |
-| `reasons` / `durations` | Tab-complete suggestions |
-| `auto-sanctions` | Warning threshold escalation (e.g. 3 warns = mute) |
-| `reason-escalation` | Regex-based auto-escalation by reason |
-| `auto-report-escalation` | Auto-action at report count thresholds |
-| `jail` | Jail system (enabled, default-duration, move-radius, restrictions, allowed-commands) |
-| `shared-ip-detection` | Shared IP detection and auto-ban |
-| `broadcast-permissions` | Control who sees sanction broadcasts |
+| `warn-duration`, `report-duration` | Default durations |
+| `require-reason` | Force a reason |
+| `templates` | Sanction shortcuts such as `@cheat` |
+| `reasons`, `durations` | Tab-completion suggestions |
+| `auto-sanctions` | Escalation past a warn threshold |
+| `reason-escalation` | Escalation by reason, matched with a regex |
+| `auto-report-escalation` | Action past a report count |
+| `jail` | Enabled, default duration, move radius, restrictions, allowed commands |
+| `shared-ip-detection` | Shared address detection and auto-ban |
+| `broadcast-permissions` | Who sees the broadcasts |
 | `freeze` | Reminder interval and disconnect action |
-| `discord` | Webhook URL and notification types |
-| `geoip` | Country whitelist/blacklist |
-| `ip-security.vpn` / `.hosting` / `.mobile` | IP security, each with its own bypass permission |
-| `ip-security.isp` / `.ip-range` | Blocked ISPs and CIDR ranges |
-| `client-security` | Client brand/version control |
-| `alt-detection` | Risk scoring weights, thresholds, auto-actions |
-| `ai-classifier` | Bayesian classifier settings |
-| `chat-ai` | Real-time chat moderation with escalating actions |
+| `discord` | Webhook URL and events |
+| `geoip` | Provider, API key, country whitelist and blacklist |
+| `ip-security.vpn`, `.hosting`, `.mobile` | IP checks and their bypass permissions |
+| `ip-security.isp`, `.ip-range` | Blocked ISPs and CIDR ranges |
+| `client-security` | Client brands and versions |
+| `alt-detection` | Weights, thresholds, automatic actions |
+| `ai-classifier` | The Bayesian classifier |
+| `chat-ai` | Live chat moderation and escalation |
 | `exempt-permissions` | Bypass permissions per sanction type |
-| `auto-purge-days` | Auto-delete old inactive sanctions |
-| `anonymous-moderator` | Hide moderator name in broadcasts |
-| `appeal-url` | URL shown on ban kick screen |
+| `auto-purge-days` | When old inactive sanctions are deleted |
+| `anonymous-moderator` | Hide the moderator name in broadcasts |
+| `appeal-url` | URL shown on the ban screen |
 
-## Language
+## Languages
 
-Language files live in `lang/<code>.yml` and follow XCore's single `language` setting in
-`plugins/XCore/config.yml` — there is nothing to set per addon. English and French are bundled; an
-addon with no translation for the chosen language falls back to English and says so once in the
-console. A message added by a release is appended to your file on startup, and your own wording is
-never overwritten.
+`lang/<code>.yml`, following XCore's `language` setting in `plugins/XCore/config.yml`. English and
+French are bundled; an addon without the chosen language falls back to English. New keys are
+appended at startup, existing values are never overwritten.
 
 ## Web API
 
-Base path: `/api/xbans` (requires XCore web dashboard)
+Base path `/api/xbans`.
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -275,16 +256,16 @@ Base path: `/api/xbans` (requires XCore web dashboard)
 | `/ip-mutes` | GET | Active IP mutes |
 | `/warns` | GET | Active warnings |
 | `/reports` | GET | Active reports |
-| `/audit` | GET | Audit log (paginated, searchable) |
-| `/ban` · `/ban-ip` · `/mute` · `/mute-ip` · `/warn` · `/jail` · `/kick` | POST | Apply a sanction |
-| `/unban` · `/unban-ip` · `/unmute` · `/unmute-ip` · `/unwarn` · `/unjail` | POST | Lift one |
-| `/report/resolve` · `/report/delete` | POST | Close a report |
-| `/watchlist/add` · `/watchlist/remove` | POST | Manage the watchlist |
+| `/audit` | GET | Audit log, paginated and searchable |
+| `/ban`, `/ban-ip`, `/mute`, `/mute-ip`, `/warn`, `/jail`, `/kick` | POST | Apply a sanction |
+| `/unban`, `/unban-ip`, `/unmute`, `/unmute-ip`, `/unwarn`, `/unjail` | POST | Lift one |
+| `/report/resolve`, `/report/delete` | POST | Close a report |
+| `/watchlist/add`, `/watchlist/remove` | POST | Manage the watchlist |
 
 ## Database
 
-| Table | Description |
-|-------|-------------|
+| Table | Contents |
+|-------|----------|
 | `xbans_banlist` | Player bans |
 | `xbans_ipbanlist` | IP bans |
 | `xbans_mutelist` | Player mutes |
@@ -292,14 +273,13 @@ Base path: `/api/xbans` (requires XCore web dashboard)
 | `xbans_warnlist` | Warnings |
 | `xbans_reportlist` | Reports |
 | `xbans_jaillist` | Jailed players |
-| `xbans_jail_locations` | Named jail locations |
-| `xbans_audit_log` | Moderation action history |
-| `xbans_ai_training` / `xbans_ai_model` | AI classifier data |
-| `xbans_alt_detection` | Alt-account fingerprints |
+| `xbans_jail_locations` | Named jails |
+| `xbans_audit_log` | Moderation history |
+| `xbans_ai_training`, `xbans_ai_model` | Classifier data |
+| `xbans_alt_detection` | Alt fingerprints |
 | `xbans_watchlist` | Watched players |
 | `xbans_notes` | Staff notes |
-| `xbans_player_ips` | Address history, one row per (player, address) |
+| `xbans_player_ips` | Address history, one row per player and address |
 
-The address history used to be an `ips VARCHAR(2048)` column in XCore's shared `players` table. It
-moves to `xbans_player_ips` on the first start after updating, writing a CSV backup next to the
-configuration before the old column is dropped.
+The address history moves out of XCore's shared `players` table into `xbans_player_ips` on the first
+start after updating. A CSV backup is written before the old column is dropped.
