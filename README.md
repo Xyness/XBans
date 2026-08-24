@@ -15,8 +15,16 @@ A player who has never connected can be banned, muted or warned: XBans resolves 
 get on join and the sanction applies at their first login.
 
 `/punish <player>` opens a one-click sanction menu (`guis/punish.yml`). `/report <player>` without a
-reason opens a reason picker (`guis/report.yml`). A shadow-banned player joins but only sees their
-own messages.
+reason opens a reason picker (`guis/report.yml`).
+
+`/shadowban <player>` lets someone keep playing and typing with nobody else seeing a word of it.
+It suits the player who would simply make another account the minute they realised they were
+caught. Nothing is broadcast; only the Warden is told.
+
+`/banwave` prepares sanctions and applies them together. Banning a group one at a time gives the
+rest of them the minutes they need to empty a shared vault or warn each other; a wave is built
+quietly over hours and lands at once. It lives in the database, so several moderators can add to it
+and it survives a restart.
 
 ### Jails
 
@@ -80,13 +88,24 @@ permissions, works with any permission manager. The console outranks everyone.
 the Warden announces on join. `/note` keeps private notes, shown in the profile. `/warden` is the
 live staff feed: sanctions, reports, AI alerts, alt detection.
 
-`/alts <player>` lists linked accounts with their confidence, `/alts <player> ban <reason>` bans the
-whole cluster.
+`/alts <player>` opens the linked accounts, each with its score and the evidence the engine actually
+weighed: the client, `options.txt`, the network and the timing, not just a shared address. `/alts <player> ban <reason>` bans the whole cluster. `/alts <player> link
+<other>` records a link the engine cannot see, and outranks anything it scores afterwards.
+
+Fingerprints are read back from the database, so the client, the language and the `options.txt`
+comparison count against an account that is offline. That covers every ban evasion there is. A shared
+address is weighted by what it is: a VPN exit, a datacentre or a mobile carrier is not a household,
+and an address used by forty accounts is a school. Evidence loses weight as it ages. Every weight is
+in `alt-detection.risk-scoring`, and the risk levels follow the thresholds you set.
+
+`/xbans schedule <delay> <command>` applies a sanction later, `/xbans schedule list` and `cancel`
+manage what is waiting. `/whois` shows the names an account has gone by.
 
 ### Menus
 
-Sixteen screens, configurable in YAML. Ban, mute, warn, report and jail lists are paginated, with
-left-click to lift and right-click for the profile. The players screen browses everyone tracked. The
+Fourteen screens, configurable in YAML. Ban, mute, warn, report and jail lists are paginated, with
+left-click to lift and right-click for the profile. The players screen browses everyone tracked and
+reads only the page it shows, so the size of the table does not change what a page turn costs. The
 profile shows the head, every sanction, linked accounts, notes, watchlist entry and five history
 screens.
 
@@ -108,8 +127,10 @@ players are turned away there.
 
 ### Integrations
 
-Discord webhooks per action type. A REST API with stats, sanctions and a searchable audit log.
-Cross-server propagation of sanctions and AI training. An audit log with the author of every action.
+Discord webhooks per action type, sent through XCore so a raid that fills a channel's rate limit
+delays notifications instead of losing them. A REST API with stats, sanctions and a searchable audit
+log. Cross-server propagation of sanctions and AI training. An audit log with the author of every
+action.
 
 ## Commands
 
@@ -121,7 +142,9 @@ Cross-server propagation of sanctions and AI training. An audit log with the aut
 | `/unban [-s] <player> [-server <name>]` | `xbans.unban` |
 | `/ban-ip [-s] <player> [time] [reason] [-server <name>]` | `xbans.banip` |
 | `/unban-ip [-s] <player> [-server <name>]` | `xbans.unbanip` |
-| `/ban-ip-range [-s] <range> [reason] [-server <name>]` | `xbans.baniprange` |
+| `/ban-ip-range [-s] <range> [time] [reason]` | `xbans.baniprange` |
+| `/shadowban <player> [time] [reason]` | `xbans.shadowban` |
+| `/banwave <add\|remove\|list\|clear\|execute> [player] [time] [reason]` | `xbans.banwave` |
 | `/mute [-s] <player> [time] [reason] [-server <name>]` | `xbans.mute` |
 | `/unmute [-s] <player> [-server <name>]` | `xbans.unmute` |
 | `/mute-ip [-s] <player> [time] [reason] [-server <name>]` | `xbans.muteip` |
@@ -138,6 +161,9 @@ Cross-server propagation of sanctions and AI training. An audit log with the aut
 | `/unmute-all <player>` | `xbans.unmute-all` |
 | `/alts <player>` | `xbans.command.alts` |
 | `/alts <player> ban <reason>` | `xbans.command.alts.ban` |
+| `/alts <player> link\|unlink <other>` | `xbans.command.alts.link` |
+| `/xbans schedule <delay> <command>` | `xbans.admin` |
+| `/xbans ai stats\|test\|train\|reset` | `xbans.admin` |
 | `/appeal <message>` | `xbans.command.appeal` |
 | `/appeals`, `/appeals accept\|deny <id> [answer]` | `xbans.command.appeals` |
 
@@ -191,6 +217,9 @@ Cross-server propagation of sanctions and AI training. An audit log with the aut
 | `xbans.jail.manage` | Create and delete jails |
 | `xbans.report`, `xbans.unreport` | Report and unreport |
 | `xbans.punish` | Open `/punish` |
+| `xbans.shadowban` | Shadow-ban a player |
+| `xbans.banwave` | Prepare a ban wave |
+| `xbans.banwave.execute` | Apply a ban wave |
 | `xbans.freeze` | Freeze |
 | `xbans.watchlist` | Manage the watchlist |
 | `xbans.note` | Manage staff notes |
