@@ -1,15 +1,9 @@
 # Version
-version: 2.0
+version: 2.1
 
 # Update date
-date: 21/11/2026
+date: 30/11/2026
 
 # Update notes
 update-notes:
-- "Real plugin now, the jar goes in plugins/ (needs XCore 2.0)"
-- "Works on MySQL and MariaDB again"
-- "/ban Bob 7j spam no longer bans forever"
-- "Fixed a sanction sometimes disappearing when another one expired"
-- "Freeze really blocks commands and teleports"
-- "The chat filter stops flagging normal sentences"
-- "Update all your servers and the proxy at the same time"
+- "New Configuration page in the dashboard, to edit config.yml from the browser"

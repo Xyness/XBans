@@ -475,7 +475,7 @@ Every key, explained: [Configuration](https://celestis.dev/plugins/xbans/wiki/co
 
 ### Web dashboard
 
-XBans adds its pages to XCore's dashboard: bans, IP bans, mutes, IP mutes, warns, reports, jails, the watchlist, appeals, the audit log and the classifier, twenty rows at a time. A sanction sent from the browser does what the command does: exemptions, rank immunity and `require-reason` are checked, it is announced in game and on Discord, and it is recorded under the name of whoever sent it. A duration the commands would refuse is refused.
+XBans adds its pages to XCore's dashboard: bans, IP bans, mutes, IP mutes, warns, reports, jails, the watchlist, appeals, the audit log and the classifier, twenty rows at a time, and the editor of its `config.yml`. A sanction sent from the browser does what the command does: exemptions, rank immunity and `require-reason` are checked, it is announced in game and on Discord, and it is recorded under the name of whoever sent it. A duration the commands would refuse is refused.
 
 Each member of staff sees and does only what their in-game permissions allow. A moderator given `xcore.dashboard` and `xcore.dashboard.xbans` works from the browser with the XBans permissions they already have. A member of staff who gets banned loses the dashboard at once; not for a shadow ban, which closing it would give away.
 
