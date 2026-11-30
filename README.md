@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://builtbybit.com/resources/xbans.102982/"><img src="https://img.shields.io/badge/version-2.0-d9695f?style=flat-square&labelColor=24292f" alt="Version 2.0"></a>
+  <a href="https://builtbybit.com/resources/xbans.102982/"><img src="https://img.shields.io/badge/version-2.1.1-d9695f?style=flat-square&labelColor=24292f" alt="Version 2.1.1"></a>
   <img src="https://img.shields.io/badge/Paper-1.21.1%2B-57606a?style=flat-square&labelColor=24292f" alt="Paper 1.21.1+">
   <img src="https://img.shields.io/badge/Folia-supported-57606a?style=flat-square&labelColor=24292f" alt="Folia supported">
   <img src="https://img.shields.io/badge/Java-21%2B-57606a?style=flat-square&labelColor=24292f" alt="Java 21+">
@@ -205,7 +205,7 @@ Every menu is a YAML file in `plugins/XBans/guis/`: the paginated sanction lists
 
 ## Quick start
 
-1. **Install [XCore 2.0](https://github.com/Xyness/XCore)**, the free framework XBans runs on. It brings the database, the cross-server sync, the menus and the web dashboard. XBans 2.0 does not load on an older XCore.
+1. **Install [XCore 2.1.1](https://github.com/Xyness/XCore)**, the free framework XBans runs on. It brings the database, the cross-server sync, the menus and the web dashboard. XBans also starts on XCore 2.0, but from 2.1.1 on the buttons of its menus follow your menu files wherever you put them. It does not load on XCore 1.x.
 2. **Put `XBans.jar` in `plugins/`**, next to XCore.
 3. **Start the server.** XBans writes its configuration, languages and menus to `plugins/XBans/` and creates its tables in XCore's database. Edit `config.yml`, then run `/xbans reload`.
 
@@ -218,7 +218,7 @@ Every menu is a YAML file in `plugins/XBans/guis/`: the paginated sanction lists
 
 ### Upgrading from 1.x
 
-XBans used to live inside XCore as an addon. Since 2.0 it is a Paper plugin of its own: stop the server, replace XCore with 2.0, put the XBans 2.0 jar in `plugins/` and delete the old one from `plugins/XCore/addons/`, then start. On that first start XBans moves its folder by itself, `secrets.yml` and `wardens.yml` included:
+XBans used to live inside XCore as an addon. Since 2.0 it is a Paper plugin of its own: stop the server, replace XCore with 2.1.1, put the XBans 2.1.1 jar in `plugins/` and delete the old one from `plugins/XCore/addons/`, then start. On that first start XBans moves its folder by itself, `secrets.yml` and `wardens.yml` included:
 
 > `Moved plugins/XCore/addons/XBans/ to plugins/XBans/: XBans is a plugin since XCore 2.0, and its settings and data come with it.`
 
