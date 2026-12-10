@@ -1,10 +1,11 @@
 # Version
-version: 2.1.1
+version: 2.1.2
 
 # Update date
-date: 30/11/2026
+date: 10/12/2026
 
 # Update notes
 update-notes:
-- "Page buttons of the menus work wherever you put them in the menu files (with XCore 2.1.1)"
-- "The empty-list item and the back button of /myreports can be set in their menu files (Empty, BackToProfile)"
+- "Ready for Minecraft 26.4"
+- "History and notes menus fixed (with XCore 2.3.1)"
+- "Safer across servers, new time-zone setting"
