@@ -1,11 +1,11 @@
 # Version
-version: 2.1.2
+version: 2.2
 
 # Update date
-date: 10/12/2026
+date: 14/12/2026
 
 # Update notes
 update-notes:
-- "Ready for Minecraft 26.4"
-- "History and notes menus fixed (with XCore 2.3.1)"
-- "Safer across servers, new time-zone setting"
+- "Shadow bans and mutes reach no chat, party or Discord plugin"
+- "Names that differ only in capitals are no longer mixed up"
+- "Accepting an appeal needs the permission to lift that sanction"
