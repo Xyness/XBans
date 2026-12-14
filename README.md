@@ -71,7 +71,7 @@ For the rest of the team, `/punish <player>` opens a one-click sanction menu, an
 - **Jails** are named locations made with `/jail-create <name>`. Each one keeps the player within a radius and can also block chat, commands (with a whitelist), interaction, item drops and PvP. A jail sentence runs out on its own and the player is taken back to where they were; a player who logs in while jailed is sent straight to the jail. Jails and their inmates are synced across servers, and a jail cannot be deleted while it holds anyone. In `/jail <player> [jail] [time] [reason]`, the word after the player is a jail only when one has that name; otherwise the default jail is used. `/sanctions jails` lists the inmates with unjail and profile buttons.
 - **Durations** take `s`, `m`, `h`, `d`, `w`, `M` and `y`. A duration past 100 years makes the sanction permanent, and the moderator is told.
 - **Templates** serve their own kind of sanction only: a ban template serves `/ban`, `/ban-ip` and `/shadowban`, a mute template `/mute` and `/mute-ip`. A `-server` name this server does not know is refused too, and nothing is sent.
-- **Flags**: `-s` before the player skips the broadcast, `-server <name>` after it sends the command to another server. The command table below shows which commands take which.
+- Flags: `-s` before the player skips the broadcast, `-server <name>` after it sends the command to another server. The command table below shows which commands take which.
 
 </details>
 
@@ -168,7 +168,7 @@ These checks run while the connection is being accepted, before the player has a
 - Countries, as a whitelist or a blacklist.
 - Client brands, blocked or whitelisted, and a minimum and maximum protocol version. Brands are logged either way.
 
-Lookups run during the asynchronous pre-login, only when a feature actually needs the answer, and they are cached six hours for an answer and five minutes for a failure, with an outbound rate limit. Addresses on the local network are never looked up. When a lookup fails, `ip-security.fail-closed` decides whether the player gets in (the default) or is refused, and `geoip.fail-closed` does the same for a country whitelist.
+Lookups run during the asynchronous pre-login, only when a feature needs the answer, and they are cached six hours for an answer and five minutes for a failure, with an outbound rate limit. Addresses on the local network are never looked up. When a lookup fails, `ip-security.fail-closed` decides whether the player gets in (the default) or is refused, and `geoip.fail-closed` does the same for a country whitelist.
 
 | `geoip.provider` | Transport | Key | Reports |
 |---|---|---|---|
