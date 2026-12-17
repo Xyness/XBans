@@ -126,7 +126,7 @@ Two layers, both running on your server. The first is a set of chat rules for wh
 
 The listed terms survive any disguise. Each word is reduced to its letters before the search, so `f.u.c.k` and `fuuuck` arrive as the same string, and a term spelled out in pieces is still found. Terms that live inside ordinary words are compared as whole words instead: `a55` is caught, `class` is left alone.
 
-The second layer is a Bayesian classifier, pre-trained in English, French, Spanish, Portuguese and German, that scores toxicity, spam and scams. It learns from your staff: every confirmed report trains it, every dismissed one too, and so does a moderator sanctioning a reported player. What it does about a message is yours to write:
+The second layer is a Bayesian classifier, pre-trained in English, French, Spanish, Portuguese and German, that scores toxicity, spam and scams. It learns from your staff: every confirmed report trains it, and so does a moderator sanctioning a reported player. A dismissed report teaches it nothing. What it does about a message is yours to write:
 
 ```yaml
 chat-ai:
@@ -234,7 +234,7 @@ Every server reads and writes the same tables through XCore. With cross-server s
 
 The same jar runs on Velocity and BungeeCord. Drop it in the proxy's `plugins/` folder and a banned player is turned away there, instead of being handed to a backend that kicks them a moment later. That also covers a backend that does not run XBans at all.
 
-| Mechanic | Behaviour |
+| Mechanic | Behavior |
 |---|---|
 | Source of truth | The tables your Paper servers write. No second ban list, nothing to keep in step. |
 | Freshness | No cache: two indexed lookups per login, so a ban applies from the next connection. |
